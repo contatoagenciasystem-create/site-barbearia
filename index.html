@@ -1,1 +1,230 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System | Barber Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a45c;--light:#f0d49a;--black:#080808;--muted:#aaa49a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:#fff;font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:#080808ed;border-bottom:1px solid #ffffff18;backdrop-filter:blur(12px)}
+.logo{font:700 30px 'Playfair Display';letter-spacing:2px;color:var(--light)}
+.logo span{color:white}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:12px;color:#ccc;transition:.3s}
+nav a:hover{color:var(--light)}
+.navbtn{border:1px solid var(--gold);padding:11px 17px;color:var(--light)}
+.hero{min-height:680px;padding:90px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080808 8%,#080808e8 48%,#08080870),url('https://images.unsplash.com/photo-1678356163587-6bb3afb89679?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808,transparent 35%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:650px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:23px}
+h1{font:800 clamp(68px,12vw,130px)/.9 'Playfair Display';color:var(--light);letter-spacing:-4px}
+h1 span{display:block;font:500 16px 'DM Sans';letter-spacing:8px;color:white;margin-top:22px}
+.hero p{color:#c9c4bb;line-height:1.8;max-width:470px;margin:28px 0;font-size:15px}
+.btn{display:inline-block;background:var(--gold);color:#111;padding:15px 24px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.btn-outline{display:inline-block;border:1px solid #ffffff66;padding:14px 22px;margin-left:10px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+section{padding:90px 8%}
+.heading{text-align:center;margin-bottom:45px}
+.heading small{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:10px}
+.heading h2{font:700 clamp(34px,5vw,52px) 'Playfair Display';margin-top:12px}
+.heading p{color:var(--muted);font-size:13px;margin-top:10px}
+.tools{background:#0e0e0d;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.tool{height:235px;position:relative;overflow:hidden;background:#171614;border:1px solid #ffffff20}
+.tool img{width:100%;height:100%;object-fit:cover;opacity:.83;transition:.5s}
+.tool:hover img{transform:scale(1.08);opacity:1}
+.tool-label{position:absolute;bottom:0;left:0;right:0;padding:25px 15px 15px;background:linear-gradient(transparent,#000)}
+.tool-label h3{font:600 21px 'Playfair Display';color:var(--light)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service{padding:30px;background:linear-gradient(140deg,#191815,#0e0e0d);border:1px solid #ffffff18;transition:.3s}
+.service:hover{border-color:var(--gold);transform:translateY(-4px)}
+.service small{color:var(--gold);letter-spacing:2px}
+.service h3{font:600 24px 'Playfair Display';margin:20px 0 10px}
+.service p{color:var(--muted);font-size:13px;line-height:1.7}
+.service strong{display:block;color:var(--light);margin-top:20px}
+.gallery{background:#0e0e0d}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery-grid img{width:100%;height:260px;object-fit:cover;filter:brightness(.82);transition:.4s}
+.gallery-grid img:hover{filter:brightness(1);transform:scale(1.02)}
+.booking{background:linear-gradient(#080808d9,#080808e8),url('https://images.unsplash.com/photo-1792792899240-208d73a64449?auto=format&fit=crop&w=1600&q=85') center/cover}
+.booking-box{max-width:620px;margin:auto;padding:40px;background:#0b0b0bf2;border:1px solid #c9a45c66}
+.booking-box h2{font:700 37px 'Playfair Display';margin-bottom:12px}
+.booking-box p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:22px}
+input,select{width:100%;padding:15px;margin-bottom:12px;background:#171715;color:white;border:1px solid #ffffff25;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.booking-box button{width:100%;border:0;cursor:pointer}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.contact-card{padding:28px;background:#121210;border:1px solid #ffffff18}
+.contact-card small{color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.contact-card h3{font:600 22px 'Playfair Display';margin:14px 0}
+.contact-card p{color:var(--muted);font-size:13px;line-height:1.8}
+footer{padding:30px 8%;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#888;font-size:12px}
+footer strong{color:var(--light)}
+@media(max-width:800px){
+ header{padding:0 5%}nav{gap:12px}nav a{font-size:10px}
+ .hero{min-height:590px;padding:80px 6%}section{padding:70px 6%}
+ .tool-grid{grid-template-columns:repeat(2,1fr)}
+ .services{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+ .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ .logo{font-size:24px}nav{gap:9px}nav a{font-size:9px}
+ nav a:nth-child(3){display:none}
+ .hero h1{letter-spacing:-2px}
+ .hero p{font-size:14px}
+ .btn-outline{margin:12px 0 0}
+ .services{grid-template-columns:1fr}
+ .tool{height:165px}
+ .gallery-grid img{height:180px}
+ .booking-box{padding:25px 18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="#inicio">System<span>.</span></a>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#galeria">Trabalhos</a>
+<a href="#contato">Contato</a>
+<a href="#agendar" class="navbtn">Agendar</a>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="hero-content">
+<div class="eyebrow">Estilo • Precisão • Personalidade</div>
+<h1>System<span>BARBER STUDIO</span></h1>
+<p>Mais que um corte, uma experiência. Conheça nosso espaço, confira nossos serviços e encontre seu próximo visual.</p>
+<a href="#agendar" class="btn">Agendar horário</a>
+<a href="#servicos" class="btn-outline">Ver serviços</a>
+</div>
+</section>
+
+<section class="tools">
+<div class="heading">
+<small>Equipamentos profissionais</small>
+<h2>Detalhes que fazem a diferença</h2>
+<p>Ferramentas de qualidade para um resultado impecável.</p>
+</div>
+<div class="tool-grid">
+<div class="tool">
+<img src="https://images.unsplash.com/photo-1678356163587-6bb3afb89679?auto=format&fit=crop&w=800&q=85" alt="Tesoura e escova profissional">
+<div class="tool-label"><h3>Tesouras</h3></div>
+</div>
+<div class="tool">
+<img src="https://images.unsplash.com/photo-1792792899240-208d73a64449?auto=format&fit=crop&w=800&q=85" alt="Máquinas profissionais">
+<div class="tool-label"><h3>Máquinas</h3></div>
+</div>
+<div class="tool">
+<img src="https://images.unsplash.com/photo-1596362601603-b74f6ef166e4?auto=format&fit=crop&w=800&q=85" alt="Tesoura e pente">
+<div class="tool-label"><h3>Pentes</h3></div>
+</div>
+<div class="tool">
+<img src="https://images.unsplash.com/photo-1678356163587-6bb3afb89679?auto=format&fit=crop&w=800&q=85" alt="Escova e ferramentas">
+<div class="tool-label"><h3>Navalhas e acessórios</h3></div>
+</div>
+</div>
+</section>
+
+<section id="servicos">
+<div class="heading">
+<small>Nosso catálogo</small>
+<h2>Nossos serviços</h2>
+<p>Escolha o serviço ideal para você.</p>
+</div>
+<div class="services">
+<div class="service"><small>01 / CORTE</small><h3>Corte masculino</h3><p>Cortes clássicos, modernos e personalizados para seu estilo.</p><strong>Consulte o valor</strong></div>
+<div class="service"><small>02 / BARBA</small><h3>Barba</h3><p>Acabamento cuidadoso e alinhamento para completar seu visual.</p><strong>Consulte o valor</strong></div>
+<div class="service"><small>03 / COMBO</small><h3>Cabelo + Barba</h3><p>Uma experiência completa para renovar seu visual.</p><strong>Consulte o valor</strong></div>
+<div class="service"><small>04 / DESIGN</small><h3>Sobrancelha</h3><p>Acabamento e cuidado nos detalhes.</p><strong>Consulte o valor</strong></div>
+<div class="service"><small>05 / ACABAMENTO</small><h3>Pezinho</h3><p>Finalização para manter o corte sempre alinhado.</p><strong>Consulte o valor</strong></div>
+<div class="service"><small>06 / ESPECIAL</small><h3>Outros serviços</h3><p>Consulte as opções disponíveis na barbearia.</p><strong>Consulte o valor</strong></div>
+</div>
+</section>
+
+<section class="gallery" id="galeria">
+<div class="heading">
+<small>Portfólio</small>
+<h2>Trabalhos realizados</h2>
+<p>Espaço para apresentar os trabalhos da barbearia.</p>
+</div>
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1678356163587-6bb3afb89679?auto=format&fit=crop&w=800&q=85" alt="Ferramentas de barbeiro">
+<img src="https://images.unsplash.com/photo-1792792899240-208d73a64449?auto=format&fit=crop&w=800&q=85" alt="Máquinas de corte">
+<img src="https://images.unsplash.com/photo-1596362601603-b74f6ef166e4?auto=format&fit=crop&w=800&q=85" alt="Tesouras e pente">
+</div>
+</section>
+
+<section class="booking" id="agendar">
+<div class="booking-box">
+<div class="eyebrow">Seu próximo visual começa aqui</div>
+<h2>Agende seu horário</h2>
+<p>Preencha os dados para solicitar seu atendimento pelo WhatsApp.</p>
+<form id="bookingForm">
+<input id="nome" type="text" placeholder="Seu nome completo" required>
+<select id="servico" required>
+<option value="">Escolha um serviço</option>
+<option>Corte masculino</option>
+<option>Barba</option>
+<option>Cabelo + Barba</option>
+<option>Sobrancelha</option>
+<option>Pezinho</option>
+<option>Outro serviço</option>
+</select>
+<input id="data" type="date" required>
+<input id="hora" type="time" required>
+<button class="btn" type="submit">Solicitar agendamento</button>
+</form>
+</div>
+</section>
+
+<section id="contato">
+<div class="heading">
+<small>Fale conosco</small>
+<h2>Visite nossa barbearia</h2>
+<p>Confira nossos canais de atendimento.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-card"><small>Localização</small><h3>Nosso endereço</h3><p>Endereço da barbearia será informado aqui.</p></div>
+<div class="contact-card"><small>Atendimento</small><h3>Telefone / WhatsApp</h3><p>(00) 00000-0000</p></div>
+<div class="contact-card"><small>Funcionamento</small><h3>Horários</h3><p>Segunda a sábado<br>08h às 19h<br>Horários sujeitos a confirmação.</p></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div>© 2026 <strong>System Barber Studio</strong> — Modelo demonstrativo</div>
+<div>Desenvolvido por <strong>System</strong></div>
+</footer>
+
+<script>
+const WHATSAPP = "5500000000000";
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+const nome=document.getElementById("nome").value;
+const servico=document.getElementById("servico").value;
+const data=document.getElementById("data").value;
+const hora=document.getElementById("hora").value;
+const mensagem=`Olá! Meu nome é ${nome}. Gostaria de solicitar um agendamento.\nServiço: ${servico}\nData: ${data}\nHorário desejado: ${hora}`;
+
+if(WHATSAPP==="5500000000000"){
+alert("Modelo demonstrativo: o WhatsApp da barbearia ainda precisa ser configurado.");
+return;
+}
+window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(mensagem),"_blank");
+});
+document.getElementById("data").min=new Date().toISOString().split("T")[0];
+</script>
+</body>
+</html>
