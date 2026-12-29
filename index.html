@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>System | Barber Studio</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
 <style>
 :root{--gold:#c9a45c;--light:#f0d49a;--bg:#090909;--panel:#141311;--muted:#aaa49a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -18,10 +17,9 @@ header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:
 nav{display:flex;align-items:center;gap:25px}
 nav a{font-size:12px;color:#c5c0b7;cursor:pointer}
 nav a:hover,nav a.active{color:var(--light)}
-nav a#adminNav,nav a#adminNav.active{color:#ff3030!important;font-weight:700}
-nav a[hidden]{display:none!important}
+nav a#adminNav{color:#ff3030!important;font-weight:700}
 .menu{display:none;background:none;border:1px solid #c9a45c66;color:var(--light);padding:9px 12px;font-size:20px}
-.page{display:none;min-height:75vh;animation:appear .35s ease}
+.page{display:none;min-height:75vh;animation:appear .3s ease}
 .page.active{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .hero{min-height:650px;padding:100px 8%;display:flex;align-items:center;background:linear-gradient(90deg,#080808 4%,#080808e8 48%,#08080855),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85') center/cover}
@@ -30,12 +28,12 @@ nav a[hidden]{display:none!important}
 .hero h1{font:800 clamp(65px,11vw,115px)/.92 'Playfair Display';letter-spacing:-3px;color:var(--light)}
 .hero h1 span{display:block;font:500 15px 'DM Sans';letter-spacing:8px;color:white;margin-top:23px}
 .hero p{color:#c8c2b9;line-height:1.9;font-size:15px;max-width:440px;margin:28px 0}
-.btn{display:inline-block;background:var(--gold);color:#111;padding:15px 23px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:0;cursor:pointer}
-.btn-outline{display:inline-block;border:1px solid #ffffff66;padding:14px 22px;margin-left:10px;font-size:11px;text-transform:uppercase;letter-spacing:1px;cursor:pointer}
+.btn{display:inline-block;background:var(--gold);color:#111;padding:14px 22px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:0;cursor:pointer}
+.btn-outline{display:inline-block;border:1px solid #ffffff66;padding:13px 21px;margin-left:10px;font-size:11px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;background:transparent;color:white}
 .tools{padding:45px 8%;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:#10100f}
 .tool{height:155px;position:relative;overflow:hidden;border:1px solid #ffffff1c}
 .tool img{width:100%;height:100%;object-fit:cover;opacity:.75}
-.tool span{position:absolute;bottom:12px;left:13px;color:var(--light);font:600 18px 'Playfair Display';text-shadow:0 2px 9px black}
+.tool span{position:absolute;bottom:12px;left:13px;color:var(--light);font:600 18px 'Playfair Display'}
 .content{padding:80px 8%}
 .heading{text-align:center;margin-bottom:45px}
 .heading small{color:var(--gold);letter-spacing:4px;font-size:10px;text-transform:uppercase}
@@ -56,32 +54,52 @@ nav a[hidden]{display:none!important}
 .contact .card{min-height:160px}
 footer{padding:30px 8%;border-top:1px solid #ffffff1b;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#858078;font-size:12px}
 footer strong{color:var(--light)}
-
+.publications{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.post-card{background:#141311;border:1px solid #ffffff20;padding:22px}
+.post-card h3{font:600 22px 'Playfair Display';color:var(--light);margin-bottom:10px}
+.post-card p{color:#aaa49a;line-height:1.7;font-size:13px}
+#admin.page{padding:35px 5%;min-height:80vh}
+.admin-box{max-width:950px;margin:20px auto;background:#141311;border:1px solid #c9a45c66;padding:25px}
+.admin-box h2,.admin-box h3{font-family:'Playfair Display';color:#f0d49a;margin-bottom:15px}
+.admin-box input,.admin-box textarea,.admin-box select{width:100%;padding:13px;margin:7px 0 14px;background:#090909;color:white;border:1px solid #ffffff33;font:14px 'DM Sans',sans-serif}
+.admin-box textarea{min-height:90px;resize:vertical}
+.admin-status{color:#f0d49a;margin:12px 0;font-size:13px;line-height:1.6}
+.admin-section{border-top:1px solid #ffffff22;padding-top:24px;margin-top:24px}
+.admin-item{padding:14px;border:1px solid #ffffff22;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-item span{color:#f0d49a;overflow-wrap:anywhere}
+.admin-item button{margin:3px}
+.admin-logout{background:#333;color:white}
+.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:25px 0}
+.admin-category{background:linear-gradient(145deg,#201e19,#10100f);border:1px solid #c9a45c55;padding:22px;text-align:left;color:white;cursor:pointer;min-height:125px}
+.admin-category:hover{border-color:var(--light);background:#242117}
+.admin-category strong{display:block;font:600 23px 'Playfair Display';color:var(--light);margin-bottom:9px}
+.admin-category span{font-size:11px;color:#aaa49a;line-height:1.5}
+.admin-category b{display:block;color:#f0d49a;font-size:10px;letter-spacing:2px;margin-top:15px}
+.back-button{background:transparent;border:1px solid #c9a45c;color:var(--light);padding:10px 15px;cursor:pointer;margin-bottom:20px}
+.editor-screen[hidden],#adminLogin[hidden],#adminDashboard[hidden]{display:none!important}
 @media(max-width:750px){
- header{padding:0 5%}
- .menu{display:block}
- nav{display:none;position:absolute;top:77px;left:0;right:0;background:#10100f;padding:20px;flex-direction:column;align-items:stretch;gap:20px;border-bottom:1px solid #c9a45c55}
- nav.open{display:flex}
- nav a{font-size:14px}
- .hero{min-height:590px;padding:80px 6%}
- .tools{padding:30px 6%;grid-template-columns:repeat(2,1fr)}
- .content{padding:65px 6%}
- .cards,.contact{grid-template-columns:1fr 1fr}
- .gallery{grid-template-columns:repeat(2,1fr)}
- .gallery img{height:190px}
+header{padding:0 5%}.menu{display:block}
+nav{display:none;position:absolute;top:77px;left:0;right:0;background:#10100f;padding:20px;flex-direction:column;align-items:stretch;gap:20px;border-bottom:1px solid #c9a45c55}
+nav.open{display:flex}nav a{font-size:14px}
+.hero{min-height:590px;padding:80px 6%}
+.tools{padding:30px 6%;grid-template-columns:repeat(2,1fr)}
+.content{padding:65px 6%}
+.cards,.contact{grid-template-columns:1fr 1fr}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.gallery img{height:190px}
+.publications{grid-template-columns:1fr 1fr}
 }
 @media(max-width:460px){
- .hero h1{letter-spacing:-2px}
- .hero p{font-size:14px}
- .btn-outline{margin:12px 0 0}
- .cards,.contact{grid-template-columns:1fr}
- .booking{padding:23px 17px}
+.hero h1{letter-spacing:-2px}.hero p{font-size:14px}
+.btn-outline{margin:12px 0 0}
+.cards,.contact,.publications{grid-template-columns:1fr}
+.booking{padding:23px 17px}
+.admin-box{padding:17px}
+.admin-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
-
 <header>
 <a href="#inicio" class="logo" onclick="showPage('inicio')">System<span>.</span></a>
 <button class="menu" onclick="toggleMenu()">☰</button>
@@ -96,13 +114,12 @@ footer strong{color:var(--light)}
 </header>
 
 <main>
-
 <div class="page active" id="inicio">
 <section class="hero">
 <div class="hero-content">
-<div class="eyebrow">Estilo • Precisão • Personalidade</div>
-<h1>System<span>BARBER STUDIO</span></h1>
-<p>Mais que um corte, uma experiência. Conheça nosso espaço e descubra um novo padrão de cuidado e estilo.</p>
+<div class="eyebrow" id="publicEyebrow">Estilo • Precisão • Personalidade</div>
+<h1 id="publicTitle">System<span id="publicSubtitle">BARBER STUDIO</span></h1>
+<p id="publicDescription">Mais que um corte, uma experiência. Conheça nosso espaço e descubra um novo padrão de cuidado e estilo.</p>
 <button class="btn" onclick="showPage('servicos')">Conhecer serviços</button>
 <button class="btn-outline" onclick="showPage('agendar')">Agendar horário</button>
 </div>
@@ -113,18 +130,19 @@ footer strong{color:var(--light)}
 <div class="tool"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=85" alt="Acessórios"><span>Acessórios</span></div>
 <div class="tool"><img src="https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=600&q=85" alt="Barbearia"><span>Navalhas</span></div>
 </div>
+<section class="content">
+<div class="heading"><small>Novidades</small><h2>Publicações</h2><p>Acompanhe as novidades da barbearia.</p></div>
+<div class="publications" id="publicPosts"><p>Carregando publicações...</p></div>
+</section>
 </div>
 
 <div class="page" id="servicos">
 <section class="content">
 <div class="heading"><small>Nosso catálogo</small><h2>Serviços</h2><p>Escolha seu próximo cuidado.</p></div>
-<div class="cards">
+<div class="cards" id="publicServices">
 <div class="card"><small>01 / CORTE</small><h3>Corte masculino</h3><p>Cortes clássicos, modernos e personalizados.</p><strong>Consulte o valor</strong></div>
 <div class="card"><small>02 / BARBA</small><h3>Barba</h3><p>Acabamento cuidadoso e alinhamento.</p><strong>Consulte o valor</strong></div>
 <div class="card"><small>03 / COMBO</small><h3>Cabelo + Barba</h3><p>Uma experiência completa para renovar o visual.</p><strong>Consulte o valor</strong></div>
-<div class="card"><small>04 / DESIGN</small><h3>Sobrancelha</h3><p>Cuidado e acabamento nos detalhes.</p><strong>Consulte o valor</strong></div>
-<div class="card"><small>05 / FINALIZAÇÃO</small><h3>Pezinho</h3><p>Finalização para manter o corte alinhado.</p><strong>Consulte o valor</strong></div>
-<div class="card"><small>06 / ESPECIAL</small><h3>Outros serviços</h3><p>Consulte as opções disponíveis.</p><strong>Consulte o valor</strong></div>
 </div>
 </section>
 </div>
@@ -132,30 +150,20 @@ footer strong{color:var(--light)}
 <div class="page" id="trabalhos">
 <section class="content">
 <div class="heading"><small>Nosso portfólio</small><h2>Trabalhos realizados</h2><p>Uma galeria para apresentar os melhores resultados.</p></div>
-<div class="gallery">
-<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85" alt="Ambiente de barbearia">
+<div class="gallery" id="publicGallery">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85" alt="Barbearia">
 <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=85" alt="Barbearia">
 <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=800&q=85" alt="Ferramentas">
-<img src="https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=800&q=85" alt="Acessórios">
-<img src="https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?auto=format&fit=crop&w=800&q=85" alt="Máquina de corte">
-<img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=85" alt="Barbearia">
 </div>
 </section>
 </div>
 
 <div class="page" id="agendar">
 <section class="content">
-<div class="heading"><small>Reserve seu momento</small><h2>Agendamento</h2><p>Escolha o serviço e informe o horário desejado.</p></div>
+<div class="heading"><small>Reserve seu momento</small><h2>Agendamento</h2><p id="bookingPublicDescription">Escolha o serviço e informe o horário desejado.</p></div>
 <form class="booking" id="bookingForm">
 <input id="nome" placeholder="Seu nome completo" required>
-<select id="servico" required>
-<option value="">Escolha um serviço</option>
-<option>Corte masculino</option>
-<option>Barba</option>
-<option>Cabelo + Barba</option>
-<option>Sobrancelha</option>
-<option>Pezinho</option>
-</select>
+<select id="servico" required><option value="">Escolha um serviço</option></select>
 <input id="data" type="date" required>
 <input id="hora" type="time" required>
 <button class="btn">Solicitar pelo WhatsApp</button>
@@ -167,108 +175,16 @@ footer strong{color:var(--light)}
 <section class="content">
 <div class="heading"><small>Fale conosco</small><h2>Contato</h2><p>Estamos esperando por você.</p></div>
 <div class="contact">
-<div class="card"><small>LOCALIZAÇÃO</small><h3>Endereço</h3><p>Endereço da barbearia será informado aqui.</p></div>
-<div class="card"><small>ATENDIMENTO</small><h3>WhatsApp</h3><p>(00) 00000-0000</p></div>
-<div class="card"><small>FUNCIONAMENTO</small><h3>Horários</h3><p>Segunda a sábado<br>08h às 19h<br>Horários sujeitos a confirmação.</p></div>
+<div class="card"><small>LOCALIZAÇÃO</small><h3>Endereço</h3><p id="publicAddress">Endereço da barbearia será informado aqui.</p></div>
+<div class="card"><small>ATENDIMENTO</small><h3>WhatsApp</h3><p id="publicWhatsapp">(00) 00000-0000</p></div>
+<div class="card"><small>FUNCIONAMENTO</small><h3>Horários</h3><p id="publicHours">Horários serão informados aqui.</p></div>
 </div>
 </section>
 </div>
 
-</main>
-
-<footer>
-<div>© 2026 <strong>System Barber Studio</strong> — Demonstração</div>
-<div>Desenvolvido por <strong>System</strong></div>
-</footer>
-
-<script>
-function showPage(id){
-const page=document.getElementById(id);
-if(!page)return;
-
-if(id==='admin'){
-const login=document.getElementById('adminLogin');
-const dashboard=document.getElementById('adminDashboard');
-if(!systemUser){
-login.hidden=false;
-dashboard.hidden=true;
-}
-}
-
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-page.classList.add('active');
-
-document.querySelectorAll('nav a').forEach(a=>{
-a.classList.toggle('active',a.dataset.page===id);
-});
-
-document.getElementById('nav').classList.remove('open');
-window.scrollTo({top:0,behavior:'smooth'});
-history.replaceState(null,'','#'+id);
-}
-
-function toggleMenu(){
-document.getElementById('nav').classList.toggle('open');
-}
-
-window.addEventListener('load',()=>{
-const id=location.hash.slice(1);
-if(document.getElementById(id))showPage(id);
-});
-
-const WHATSAPP="5500000000000";
-
-document.getElementById('bookingForm').addEventListener('submit',e=>{
-e.preventDefault();
-const nome=document.getElementById('nome').value;
-const servico=document.getElementById('servico').value;
-const data=document.getElementById('data').value;
-const hora=document.getElementById('hora').value;
-const msg=`Olá! Meu nome é ${nome}. Gostaria de solicitar um agendamento.\nServiço: ${servico}\nData: ${data}\nHorário: ${hora}`;
-if(WHATSAPP==="5500000000000"){
-alert("O WhatsApp da barbearia ainda precisa ser configurado.");
-return;
-}
-window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
-});
-document.getElementById('data').min=new Date().toISOString().split('T')[0];
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL='https://mnladzphxkkzvtozmcok.supabase.co';
-const SUPABASE_KEY='sb_publishable_xG1XjJP8lQaQR6E8pSTrfA_fIA3ES9Z';
-
-window.supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-console.log('System conectada ao Supabase!');
-</script>
-
-<style>
-#admin.page{padding:45px 6%;min-height:75vh;background:#090909}
-.admin-box{max-width:900px;margin:25px auto;background:#141311;border:1px solid #c9a45c66;padding:25px}
-.admin-box h2,.admin-box h3{font-family:'Playfair Display';color:#f0d49a;margin-bottom:18px}
-.admin-box input,.admin-box textarea{
-width:100%;padding:13px;margin:7px 0 14px;
-background:#090909;color:white;border:1px solid #ffffff33;
-font:14px 'DM Sans',sans-serif
-}
-.admin-box textarea{min-height:85px;resize:vertical}
-.admin-box button{margin:5px 5px 10px 0}
-.admin-item{padding:13px;border:1px solid #ffffff22;margin:10px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.admin-item span{color:#f0d49a}
-.admin-status{color:#f0d49a;margin:12px 0;font-size:13px}
-.admin-section{border-top:1px solid #ffffff22;padding-top:25px;margin-top:25px}
-.admin-logout{background:#333;color:white}
-</style>
-
 <section class="page" id="admin">
 <div class="admin-box">
-<div class="heading">
-<small>ÁREA RESTRITA</small>
-<h2>System Admin</h2>
-<p>Painel administrativo da barbearia</p>
-</div>
-
+<div class="heading"><small>ÁREA RESTRITA</small><h2>System Admin</h2><p>Painel administrativo da barbearia</p></div>
 <div id="adminLogin">
 <h3>Entrar no painel</h3>
 <input id="adminEmail" type="email" placeholder="Seu e-mail" autocomplete="username">
@@ -280,38 +196,74 @@ font:14px 'DM Sans',sans-serif
 <div id="adminDashboard" hidden>
 <p class="admin-status" id="adminWelcome"></p>
 <button class="btn admin-logout" onclick="systemLogout()">Sair do painel</button>
-
+<div id="adminHome">
 <div class="admin-section">
-<h3>Informações da barbearia</h3>
-<input id="shopName" placeholder="Nome da barbearia">
-<input id="shopAddress" placeholder="Endereço">
-<input id="shopWhatsapp" placeholder="WhatsApp com DDI e DDD">
-<textarea id="shopHours" placeholder="Horários de funcionamento"></textarea>
-<button class="btn" onclick="saveShop()">Salvar informações</button>
+<h3>Gerenciamento do site</h3>
+<p style="color:#aaa49a;font-size:13px">Escolha o que deseja editar.</p>
+<div class="admin-grid">
+<button class="admin-category" onclick="openEditor('homeEditor')"><strong>Início</strong><span>Editar título, textos e apresentação.</span><b>EDITAR →</b></button>
+<button class="admin-category" onclick="openEditor('servicesEditor')"><strong>Serviços</strong><span>Adicionar, alterar e excluir serviços e preços.</span><b>EDITAR →</b></button>
+<button class="admin-category" onclick="openEditor('galleryEditor')"><strong>Trabalhos</strong><span>Adicionar e excluir fotos da galeria.</span><b>EDITAR →</b></button>
+<button class="admin-category" onclick="openEditor('bookingEditor')"><strong>Agendamento</strong><span>Editar as informações da página.</span><b>EDITAR →</b></button>
+<button class="admin-category" onclick="openEditor('contactEditor')"><strong>Contato</strong><span>Editar endereço, WhatsApp e horários.</span><b>EDITAR →</b></button>
+<button class="admin-category" onclick="openEditor('postsEditor')"><strong>Publicações</strong><span>Criar, editar e excluir publicações.</span><b>EDITAR →</b></button>
+</div>
+</div>
 </div>
 
-<div class="admin-section">
-<h3>Adicionar serviço</h3>
+<div id="homeEditor" class="editor-screen" hidden>
+<button class="back-button" onclick="backToAdmin()">← Voltar ao painel</button>
+<h3>Editar página inicial</h3>
+<input id="editEyebrow" placeholder="Texto pequeno acima do título">
+<input id="editHeroTitle" placeholder="Título principal">
+<input id="editHeroSubtitle" placeholder="Subtítulo">
+<textarea id="editHeroDescription" placeholder="Descrição da página inicial"></textarea>
+<button class="btn" onclick="saveHome()">Salvar alterações</button>
+</div>
+
+<div id="servicesEditor" class="editor-screen" hidden>
+<button class="back-button" onclick="backToAdmin()">← Voltar ao painel</button>
+<h3>Gerenciar serviços</h3>
 <input id="serviceName" placeholder="Nome do serviço">
 <textarea id="serviceDescription" placeholder="Descrição do serviço"></textarea>
 <input id="servicePrice" type="number" min="0" step="0.01" placeholder="Preço em reais">
-<button class="btn" onclick="addService()">Adicionar serviço</button>
+<button class="btn" onclick="saveService()">Salvar serviço</button>
+<button class="btn btn-outline" id="cancelServiceEdit" onclick="cancelServiceEdit()" hidden>Cancelar edição</button>
 <div id="serviceList"></div>
 </div>
 
-<div class="admin-section">
-<h3>Adicionar foto à galeria</h3>
+<div id="galleryEditor" class="editor-screen" hidden>
+<button class="back-button" onclick="backToAdmin()">← Voltar ao painel</button>
+<h3>Gerenciar trabalhos e fotos</h3>
 <input id="galleryDescription" placeholder="Descrição da foto">
 <input id="galleryFile" type="file" accept="image/jpeg,image/png,image/webp">
 <button class="btn" onclick="uploadPhoto()">Enviar foto</button>
 <div id="galleryList"></div>
 </div>
 
-<div class="admin-section">
-<h3>Nova publicação</h3>
+<div id="bookingEditor" class="editor-screen" hidden>
+<button class="back-button" onclick="backToAdmin()">← Voltar ao painel</button>
+<h3>Editar agendamento</h3>
+<textarea id="editBookingDescription" placeholder="Texto exibido na página de agendamento"></textarea>
+<button class="btn" onclick="saveBookingInfo()">Salvar alterações</button>
+</div>
+
+<div id="contactEditor" class="editor-screen" hidden>
+<button class="back-button" onclick="backToAdmin()">← Voltar ao painel</button>
+<h3>Editar contato</h3>
+<input id="shopAddress" placeholder="Endereço completo">
+<input id="shopWhatsapp" placeholder="WhatsApp com DDI e DDD, somente números">
+<textarea id="shopHours" placeholder="Horários de funcionamento"></textarea>
+<button class="btn" onclick="saveContact()">Salvar alterações</button>
+</div>
+
+<div id="postsEditor" class="editor-screen" hidden>
+<button class="back-button" onclick="backToAdmin()">← Voltar ao painel</button>
+<h3>Gerenciar publicações</h3>
 <input id="postTitle" placeholder="Título da publicação">
 <textarea id="postContent" placeholder="Texto da publicação"></textarea>
-<button class="btn" onclick="addPost()">Publicar</button>
+<button class="btn" onclick="savePost()">Publicar</button>
+<button class="btn btn-outline" id="cancelPostEdit" onclick="cancelPostEdit()" hidden>Cancelar edição</button>
 <div id="postList"></div>
 </div>
 
@@ -319,373 +271,313 @@ font:14px 'DM Sans',sans-serif
 </div>
 </div>
 </section>
+</main>
 
+<footer>
+<div>© 2026 <strong>System Barber Studio</strong></div>
+<div>Desenvolvido por <strong>System</strong></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const systemDB=window.supabaseClient;
-let systemUser=null;
-let systemShop=null;
+const SUPABASE_URL='https://mnladzphxkkzvtozmcok.supabase.co';
+const SUPABASE_KEY='sb_publishable_xG1XjJP8lQaQR6E8pSTrfA_fIA3ES9Z';
+const systemDB=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const BUCKET='fotos-barbearia';
+let systemUser=null,systemShop=null,editingServiceId=null,editingPostId=null;
+let servicesCache=[],galleryCache=[],postsCache=[];
 
-function setAdminMenu(){
-const adminLink=document.getElementById('adminNav');
-if(adminLink)adminLink.hidden=false;
+function showPage(id){
+const page=document.getElementById(id);if(!page)return;
+if(id==='admin'&&!systemUser){
+document.getElementById('adminLogin').hidden=false;
+document.getElementById('adminDashboard').hidden=true;
 }
-
-function systemMessage(id,msg){
-const element=document.getElementById(id);
-if(element)element.textContent=msg;
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+page.classList.add('active');
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+document.getElementById('nav').classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});
+history.replaceState(null,'','#'+id);
 }
+function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
+function msg(id,text){const el=document.getElementById(id);if(el)el.textContent=text}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openEditor(id){
+document.getElementById('adminHome').hidden=true;
+document.querySelectorAll('.editor-screen').forEach(e=>e.hidden=true);
+document.getElementById(id).hidden=false;
+msg('dashboardStatus','');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToAdmin(){
+document.querySelectorAll('.editor-screen').forEach(e=>e.hidden=true);
+document.getElementById('adminHome').hidden=false;
+msg('dashboardStatus','');
+}
+function setAdminMenu(){document.getElementById('adminNav').hidden=false}
 
-/* LOGIN CORRIGIDO: agora mostra o erro verdadeiro do Supabase. */
 async function systemLogin(){
 const email=document.getElementById('adminEmail').value.trim();
 const password=document.getElementById('adminPassword').value;
-
-if(!email||!password){
-systemMessage('loginStatus','Preencha e-mail e senha.');
-return;
-}
-
-systemMessage('loginStatus','Verificando acesso...');
-
-try{
-const {data,error}=await systemDB.auth.signInWithPassword({
-email:email,
-password:password
-});
-
-if(error){
-console.error('Erro de autenticação:',error);
-systemMessage('loginStatus','Erro no login: '+error.message);
-return;
-}
-
-if(!data.user){
-systemMessage('loginStatus','O Supabase não retornou um usuário.');
-return;
-}
-
+if(!email||!password){msg('loginStatus','Preencha e-mail e senha.');return}
+msg('loginStatus','Verificando acesso...');
+const {data,error}=await systemDB.auth.signInWithPassword({email,password});
+if(error){msg('loginStatus','Erro no login: '+error.message);return}
 systemUser=data.user;
 await systemStart();
-
-}catch(error){
-console.error('Erro inesperado no login:',error);
-systemMessage('loginStatus','Erro inesperado: '+error.message);
 }
-}
-
 async function systemLogout(){
 await systemDB.auth.signOut();
-systemUser=null;
-systemShop=null;
-
+systemUser=null;systemShop=null;
 document.getElementById('adminDashboard').hidden=true;
 document.getElementById('adminLogin').hidden=false;
 document.getElementById('adminPassword').value='';
-
-systemMessage('loginStatus','Você saiu do painel.');
+msg('loginStatus','Você saiu do painel.');
 showPage('inicio');
 }
-
 async function systemStart(){
 if(!systemUser)return;
-
-document.getElementById('adminLogin').hidden=false;
-document.getElementById('adminDashboard').hidden=true;
-systemMessage('loginStatus','Verificando autorização da conta...');
-systemMessage('dashboardStatus','');
-
-try{
-const result=await systemDB.from('barbershops')
-.select('*')
-.eq('owner_id',systemUser.id)
-.maybeSingle();
-
-if(result.error){
-console.error('Erro ao consultar barbershops:',result.error);
-systemMessage('loginStatus','Erro ao verificar proprietário: '+result.error.message);
+msg('loginStatus','Verificando autorização...');
+const {data,error}=await systemDB.from('barbershops').select('*').eq('owner_id',systemUser.id).maybeSingle();
+if(error){msg('loginStatus','Erro ao verificar proprietário: '+error.message);return}
+if(!data){
+systemUser=null;await systemDB.auth.signOut();
+msg('loginStatus','Esta conta não está autorizada a administrar esta barbearia.');
 return;
 }
-
-systemShop=result.data;
-
-if(!systemShop){
-systemUser=null;
-systemShop=null;
-await systemDB.auth.signOut();
-document.getElementById('adminLogin').hidden=false;
-document.getElementById('adminDashboard').hidden=true;
-systemMessage('loginStatus','Esta conta não está autorizada a administrar esta barbearia.');
-return;
-}
-
+systemShop=data;
 document.getElementById('adminLogin').hidden=true;
 document.getElementById('adminDashboard').hidden=false;
-systemMessage('adminWelcome','Acesso autorizado: '+systemUser.email);
+document.getElementById('adminHome').hidden=false;
+document.querySelectorAll('.editor-screen').forEach(e=>e.hidden=true);
+msg('adminWelcome','Acesso autorizado: '+systemUser.email);
 setAdminMenu();
-
-document.getElementById('shopName').value=systemShop.name||'';
+fillAdminFields();
+await Promise.all([loadServices(),loadGallery(),loadPosts()]);
+await loadPublicSite();
+}
+function fillAdminFields(){
+document.getElementById('editEyebrow').value=systemShop.hero_eyebrow||'';
+document.getElementById('editHeroTitle').value=systemShop.hero_title||'';
+document.getElementById('editHeroSubtitle').value=systemShop.hero_subtitle||'';
+document.getElementById('editHeroDescription').value=systemShop.hero_description||'';
+document.getElementById('editBookingDescription').value=systemShop.booking_description||'';
 document.getElementById('shopAddress').value=systemShop.address||'';
 document.getElementById('shopWhatsapp').value=systemShop.whatsapp||'';
 document.getElementById('shopHours').value=systemShop.opening_hours||'';
-
-await loadServices();
-await loadGallery();
-await loadPosts();
-
-}catch(error){
-console.error('Erro ao iniciar painel:',error);
-systemMessage('loginStatus','Erro ao iniciar painel: '+error.message);
 }
+async function saveShopFields(values){
+if(!systemShop)return;
+const {data,error}=await systemDB.from('barbershops').update(values).eq('id',systemShop.id).select().single();
+if(error){msg('dashboardStatus','Erro ao salvar: '+error.message);return false}
+systemShop=data;await loadPublicSite();return true;
 }
-
-async function saveShop(){
-if(!systemShop||!systemUser)return;
-
-const {error}=await systemDB.from('barbershops')
-.update({
-name:document.getElementById('shopName').value.trim(),
+async function saveHome(){
+const ok=await saveShopFields({
+hero_eyebrow:document.getElementById('editEyebrow').value.trim(),
+hero_title:document.getElementById('editHeroTitle').value.trim(),
+hero_subtitle:document.getElementById('editHeroSubtitle').value.trim(),
+hero_description:document.getElementById('editHeroDescription').value.trim()
+});
+if(ok)msg('dashboardStatus','Página inicial atualizada!');
+}
+async function saveBookingInfo(){
+const ok=await saveShopFields({booking_description:document.getElementById('editBookingDescription').value.trim()});
+if(ok)msg('dashboardStatus','Agendamento atualizado!');
+}
+async function saveContact(){
+const ok=await saveShopFields({
 address:document.getElementById('shopAddress').value.trim(),
 whatsapp:document.getElementById('shopWhatsapp').value.trim(),
 opening_hours:document.getElementById('shopHours').value.trim()
-}).eq('id',systemShop.id);
-
-systemMessage('dashboardStatus',error?'Erro: '+error.message:'Informações salvas!');
+});
+if(ok)msg('dashboardStatus','Contato atualizado!');
 }
 
-async function addService(){
-if(!systemShop||!systemUser)return;
-
+async function saveService(){
+if(!systemShop)return;
 const name=document.getElementById('serviceName').value.trim();
 const description=document.getElementById('serviceDescription').value.trim();
-const price=document.getElementById('servicePrice').value;
-
-if(!name){
-systemMessage('dashboardStatus','Informe o nome do serviço.');
-return;
+const rawPrice=document.getElementById('servicePrice').value;
+if(!name){msg('dashboardStatus','Informe o nome do serviço.');return}
+const values={barbershop_id:systemShop.id,name,description,price:rawPrice===''?null:Number(rawPrice)};
+let result;
+if(editingServiceId)result=await systemDB.from('services').update(values).eq('id',editingServiceId);
+else result=await systemDB.from('services').insert(values);
+if(result.error){msg('dashboardStatus','Erro: '+result.error.message);return}
+cancelServiceEdit();await loadServices();await loadPublicSite();
+msg('dashboardStatus','Serviço salvo com sucesso!');
 }
-
-const {error}=await systemDB.from('services').insert({
-barbershop_id:systemShop.id,
-name,
-description,
-price:price===''?null:Number(price)
-});
-
-if(error){
-systemMessage('dashboardStatus','Erro: '+error.message);
-return;
+function editService(id){
+const s=servicesCache.find(x=>x.id===id);if(!s)return;
+editingServiceId=id;
+document.getElementById('serviceName').value=s.name||'';
+document.getElementById('serviceDescription').value=s.description||'';
+document.getElementById('servicePrice').value=s.price??'';
+document.getElementById('cancelServiceEdit').hidden=false;
+window.scrollTo({top:0,behavior:'smooth'});
 }
-
+function cancelServiceEdit(){
+editingServiceId=null;
 document.getElementById('serviceName').value='';
 document.getElementById('serviceDescription').value='';
 document.getElementById('servicePrice').value='';
-
-await loadServices();
-systemMessage('dashboardStatus','Serviço adicionado!');
+document.getElementById('cancelServiceEdit').hidden=true;
 }
-
 async function loadServices(){
-if(!systemShop||!systemUser)return;
-
-const {data,error}=await systemDB.from('services')
-.select('*').eq('barbershop_id',systemShop.id).order('created_at');
-
-if(error){
-systemMessage('dashboardStatus',error.message);
-return;
-}
-
-document.getElementById('serviceList').innerHTML=(data||[]).map(s=>
-`<div class="admin-item"><span>${systemEscape(s.name)} — ${s.price==null?'Sem preço':'R$ '+Number(s.price).toFixed(2)}</span><button class="btn" onclick="deleteService('${s.id}')">Excluir</button></div>`
+if(!systemShop)return;
+const {data,error}=await systemDB.from('services').select('*').eq('barbershop_id',systemShop.id).order('created_at');
+if(error){msg('dashboardStatus','Erro nos serviços: '+error.message);return}
+servicesCache=data||[];
+document.getElementById('serviceList').innerHTML=servicesCache.map(s=>
+`<div class="admin-item"><span>${esc(s.name)} — ${s.price==null?'Sem preço':'R$ '+Number(s.price).toFixed(2)}</span><div><button class="btn" onclick="editService('${s.id}')">Editar</button><button class="btn admin-logout" onclick="deleteService('${s.id}')">Excluir</button></div></div>`
 ).join('')||'<p>Nenhum serviço cadastrado.</p>';
 }
-
 async function deleteService(id){
-if(!systemUser||!systemShop)return;
 if(!confirm('Excluir este serviço?'))return;
-
 const {error}=await systemDB.from('services').delete().eq('id',id);
-systemMessage('dashboardStatus',error?'Erro: '+error.message:'Serviço excluído.');
-await loadServices();
+if(error){msg('dashboardStatus','Erro: '+error.message);return}
+await loadServices();await loadPublicSite();msg('dashboardStatus','Serviço excluído.');
 }
 
 async function uploadPhoto(){
 if(!systemShop||!systemUser)return;
-
 const file=document.getElementById('galleryFile').files[0];
-
-if(!file){
-systemMessage('dashboardStatus','Escolha uma foto.');
-return;
-}
-
-if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
-systemMessage('dashboardStatus','Use JPG, PNG ou WEBP.');
-return;
-}
-
-if(file.size>5*1024*1024){
-systemMessage('dashboardStatus','A foto deve ter no máximo 5 MB.');
-return;
-}
-
-const path=systemUser.id+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-const uploaded=await systemDB.storage.from('fotos-barbearia').upload(path,file);
-
-if(uploaded.error){
-systemMessage('dashboardStatus','Erro no envio: '+uploaded.error.message);
-return;
-}
-
-const publicUrl=systemDB.storage.from('fotos-barbearia').getPublicUrl(path).data.publicUrl;
-
+if(!file){msg('dashboardStatus','Escolha uma foto.');return}
+if(!['image/jpeg','image/png','image/webp'].includes(file.type)){msg('dashboardStatus','Use JPG, PNG ou WEBP.');return}
+if(file.size>5*1024*1024){msg('dashboardStatus','A foto deve ter no máximo 5 MB.');return}
+const path=systemShop.id+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+const uploaded=await systemDB.storage.from(BUCKET).upload(path,file);
+if(uploaded.error){msg('dashboardStatus','Erro no envio: '+uploaded.error.message);return}
+const url=systemDB.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 const {error}=await systemDB.from('gallery').insert({
-barbershop_id:systemShop.id,
-image_url:publicUrl,
+barbershop_id:systemShop.id,image_url:url,
 description:document.getElementById('galleryDescription').value.trim()
 });
-
-if(error){
-systemMessage('dashboardStatus','Foto enviada, mas não foi cadastrada na galeria: '+error.message);
-return;
-}
-
+if(error){msg('dashboardStatus','Foto enviada, mas não cadastrada: '+error.message);return}
 document.getElementById('galleryFile').value='';
 document.getElementById('galleryDescription').value='';
-
-await loadGallery();
-systemMessage('dashboardStatus','Foto adicionada à galeria!');
+await loadGallery();await loadPublicSite();msg('dashboardStatus','Foto adicionada!');
 }
-
 async function loadGallery(){
-if(!systemShop||!systemUser)return;
-
-const {data,error}=await systemDB.from('gallery')
-.select('*').eq('barbershop_id',systemShop.id).order('created_at');
-
-if(error){
-systemMessage('dashboardStatus',error.message);
-return;
-}
-
-document.getElementById('galleryList').innerHTML=(data||[]).map(g=>
-`<div class="admin-item"><span>${systemEscape(g.description||'Foto')}</span><button class="btn" onclick="deletePhoto('${g.id}')">Excluir</button></div>`
+if(!systemShop)return;
+const {data,error}=await systemDB.from('gallery').select('*').eq('barbershop_id',systemShop.id).order('created_at');
+if(error){msg('dashboardStatus','Erro na galeria: '+error.message);return}
+galleryCache=data||[];
+document.getElementById('galleryList').innerHTML=galleryCache.map(g=>
+`<div class="admin-item"><span>${esc(g.description||'Foto')}</span><button class="btn admin-logout" onclick="deletePhoto('${g.id}')">Excluir</button></div>`
 ).join('')||'<p>Nenhuma foto cadastrada.</p>';
 }
-
 async function deletePhoto(id){
-if(!systemUser||!systemShop)return;
 if(!confirm('Excluir esta foto da galeria?'))return;
-
 const {error}=await systemDB.from('gallery').delete().eq('id',id);
-
-if(error){
-systemMessage('dashboardStatus',error.message);
-return;
+if(error){msg('dashboardStatus','Erro: '+error.message);return}
+await loadGallery();await loadPublicSite();msg('dashboardStatus','Foto removida da galeria. O arquivo no armazenamento pode permanecer guardado.');
 }
 
-await loadGallery();
-systemMessage('dashboardStatus','Registro da foto excluído. O arquivo armazenado ainda precisa ser removido do armazenamento.');
-}
-
-async function addPost(){
-if(!systemShop||!systemUser)return;
-
+async function savePost(){
+if(!systemShop)return;
 const title=document.getElementById('postTitle').value.trim();
 const content=document.getElementById('postContent').value.trim();
-
-if(!title){
-systemMessage('dashboardStatus','Informe o título.');
-return;
+if(!title){msg('dashboardStatus','Informe o título.');return}
+const values={barbershop_id:systemShop.id,title,content};
+let result;
+if(editingPostId)result=await systemDB.from('posts').update(values).eq('id',editingPostId);
+else result=await systemDB.from('posts').insert(values);
+if(result.error){msg('dashboardStatus','Erro: '+result.error.message);return}
+cancelPostEdit();await loadPosts();await loadPublicSite();msg('dashboardStatus','Publicação salva!');
 }
-
-const {error}=await systemDB.from('posts').insert({
-barbershop_id:systemShop.id,
-title,
-content
-});
-
-if(error){
-systemMessage('dashboardStatus',error.message);
-return;
+function editPost(id){
+const p=postsCache.find(x=>x.id===id);if(!p)return;
+editingPostId=id;
+document.getElementById('postTitle').value=p.title||'';
+document.getElementById('postContent').value=p.content||'';
+document.getElementById('cancelPostEdit').hidden=false;
+window.scrollTo({top:0,behavior:'smooth'});
 }
-
+function cancelPostEdit(){
+editingPostId=null;
 document.getElementById('postTitle').value='';
 document.getElementById('postContent').value='';
-
-await loadPosts();
-systemMessage('dashboardStatus','Publicação criada!');
+document.getElementById('cancelPostEdit').hidden=true;
 }
-
 async function loadPosts(){
-if(!systemShop||!systemUser)return;
-
-const {data,error}=await systemDB.from('posts')
-.select('*').eq('barbershop_id',systemShop.id).order('created_at');
-
-if(error){
-systemMessage('dashboardStatus',error.message);
-return;
-}
-
-document.getElementById('postList').innerHTML=(data||[]).map(p=>
-`<div class="admin-item"><span>${systemEscape(p.title)}</span><button class="btn" onclick="deletePost('${p.id}')">Excluir</button></div>`
+if(!systemShop)return;
+const {data,error}=await systemDB.from('posts').select('*').eq('barbershop_id',systemShop.id).order('created_at');
+if(error){msg('dashboardStatus','Erro nas publicações: '+error.message);return}
+postsCache=data||[];
+document.getElementById('postList').innerHTML=postsCache.map(p=>
+`<div class="admin-item"><span>${esc(p.title)}</span><div><button class="btn" onclick="editPost('${p.id}')">Editar</button><button class="btn admin-logout" onclick="deletePost('${p.id}')">Excluir</button></div></div>`
 ).join('')||'<p>Nenhuma publicação cadastrada.</p>';
 }
-
 async function deletePost(id){
-if(!systemUser||!systemShop)return;
 if(!confirm('Excluir esta publicação?'))return;
-
 const {error}=await systemDB.from('posts').delete().eq('id',id);
-systemMessage('dashboardStatus',error?error.message:'Publicação excluída.');
-await loadPosts();
+if(error){msg('dashboardStatus','Erro: '+error.message);return}
+await loadPosts();await loadPublicSite();msg('dashboardStatus','Publicação excluída.');
 }
 
-function systemEscape(value){
-return String(value??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
+async function loadPublicSite(){
+const {data:shop}=await systemDB.from('barbershops').select('*').limit(1).maybeSingle();
+if(shop){
+document.getElementById('publicEyebrow').textContent=shop.hero_eyebrow||'Estilo • Precisão • Personalidade';
+document.getElementById('publicTitle').childNodes[0].textContent=shop.hero_title||shop.name||'System';
+document.getElementById('publicSubtitle').textContent=shop.hero_subtitle||'BARBER STUDIO';
+document.getElementById('publicDescription').textContent=shop.hero_description||'Mais que um corte, uma experiência. Conheça nosso espaço e descubra um novo padrão de cuidado e estilo.';
+document.getElementById('bookingPublicDescription').textContent=shop.booking_description||'Escolha o serviço e informe o horário desejado.';
+document.getElementById('publicAddress').textContent=shop.address||'Endereço da barbearia será informado aqui.';
+document.getElementById('publicWhatsapp').textContent=shop.whatsapp||'(00) 00000-0000';
+document.getElementById('publicHours').textContent=shop.opening_hours||'Horários serão informados aqui.';
+}
+const {data:services}=await systemDB.from('services').select('*').order('created_at');
+if(services&&services.length){
+document.getElementById('publicServices').innerHTML=services.map((s,i)=>
+`<div class="card"><small>${String(i+1).padStart(2,'0')} / SERVIÇO</small><h3>${esc(s.name)}</h3><p>${esc(s.description||'Consulte mais informações.')}</p><strong>${s.price==null?'Consulte o valor':'R$ '+Number(s.price).toFixed(2)}</strong></div>`
+).join('');
+const select=document.getElementById('servico');
+select.innerHTML='<option value="">Escolha um serviço</option>'+services.map(s=>`<option>${esc(s.name)}</option>`).join('');
+}
+const {data:photos}=await systemDB.from('gallery').select('*').order('created_at');
+if(photos&&photos.length){
+document.getElementById('publicGallery').innerHTML=photos.map(g=>
+`<img src="${esc(g.image_url)}" alt="${esc(g.description||'Trabalho da barbearia')}">`
+).join('');
+}
+const {data:posts}=await systemDB.from('posts').select('*').order('created_at');
+document.getElementById('publicPosts').innerHTML=(posts||[]).map(p=>
+`<article class="post-card"><h3>${esc(p.title)}</h3><p>${esc(p.content||'')}</p></article>`
+).join('')||'<p style="color:#aaa">Nenhuma novidade publicada no momento.</p>';
 }
 
-async function systemCheckSession(){
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+e.preventDefault();
+const name=document.getElementById('nome').value;
+const service=document.getElementById('servico').value;
+const date=document.getElementById('data').value;
+const time=document.getElementById('hora').value;
+const number=(systemShop?.whatsapp||'').replace(/\D/g,'');
+if(!number){alert('O WhatsApp da barbearia ainda precisa ser configurado.');return}
+const text=`Olá! Meu nome é ${name}. Gostaria de solicitar um agendamento.\nServiço: ${service}\nData: ${date}\nHorário: ${time}`;
+window.open('https://wa.me/'+number+'?text='+encodeURIComponent(text),'_blank');
+});
+document.getElementById('data').min=new Date().toISOString().split('T')[0];
+
+window.addEventListener('load',async()=>{
+const id=location.hash.slice(1);
+if(id&&document.getElementById(id))showPage(id);
 setAdminMenu();
-
-const {data,error}=await systemDB.auth.getSession();
-
-if(error){
-systemMessage('loginStatus','Erro ao verificar sessão: '+error.message);
-return;
-}
-
-if(data.session){
-systemUser=data.session.user;
-await systemStart();
-}else{
-systemUser=null;
-systemShop=null;
-}
-}
-
+await loadPublicSite();
+const {data}=await systemDB.auth.getSession();
+if(data.session){systemUser=data.session.user;await systemStart()}
+});
 systemDB.auth.onAuthStateChange((event,session)=>{
 if(event==='SIGNED_OUT'){
-systemUser=null;
-systemShop=null;
+systemUser=null;systemShop=null;
 document.getElementById('adminDashboard').hidden=true;
 document.getElementById('adminLogin').hidden=false;
 }
-
-if(event==='SIGNED_IN'&&session){
-systemUser=session.user;
-}
 });
-
-systemCheckSession();
 </script>
-
 </body>
 </html>
