@@ -46,7 +46,9 @@ nav a#adminNav{color:#ff3030!important;font-weight:700}
 .card p{font-size:13px;color:var(--muted);line-height:1.8}
 .card strong{display:block;color:var(--light);margin-top:20px}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.gallery img{width:100%;height:280px;object-fit:cover;border:1px solid #ffffff1b}
+.gallery-item{background:#141311;border:1px solid #ffffff1b;overflow:hidden}
+.gallery-item img{width:100%;height:280px;object-fit:cover;display:block;border:0}
+.gallery-caption{padding:14px;color:var(--light);font:600 17px 'Playfair Display';overflow-wrap:anywhere}
 .booking{max-width:650px;margin:auto;background:#13120f;padding:38px;border:1px solid #c9a45c66}
 .booking input,.booking select{width:100%;padding:15px;margin:7px 0;background:#090909;border:1px solid #ffffff25;color:white}
 .booking button{width:100%;margin-top:12px}
@@ -86,7 +88,7 @@ nav.open{display:flex}nav a{font-size:14px}
 .content{padding:65px 6%}
 .cards,.contact{grid-template-columns:1fr 1fr}
 .gallery{grid-template-columns:repeat(2,1fr)}
-.gallery img{height:190px}
+.gallery-item img{height:190px}
 .publications{grid-template-columns:1fr 1fr}
 }
 @media(max-width:460px){
@@ -452,13 +454,16 @@ const uploaded=await systemDB.storage.from(BUCKET).upload(path,file);
 if(uploaded.error){msg('dashboardStatus','Erro no envio: '+uploaded.error.message);return}
 const url=systemDB.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 const {error}=await systemDB.from('gallery').insert({
-barbershop_id:systemShop.id,image_url:url,
+barbershop_id:systemShop.id,
+image_url:url,
 description:document.getElementById('galleryDescription').value.trim()
 });
 if(error){msg('dashboardStatus','Foto enviada, mas não cadastrada: '+error.message);return}
 document.getElementById('galleryFile').value='';
 document.getElementById('galleryDescription').value='';
-await loadGallery();await loadPublicSite();msg('dashboardStatus','Foto adicionada!');
+await loadGallery();
+await loadPublicSite();
+msg('dashboardStatus','Foto adicionada!');
 }
 async function loadGallery(){
 if(!systemShop)return;
@@ -473,7 +478,9 @@ async function deletePhoto(id){
 if(!confirm('Excluir esta foto da galeria?'))return;
 const {error}=await systemDB.from('gallery').delete().eq('id',id);
 if(error){msg('dashboardStatus','Erro: '+error.message);return}
-await loadGallery();await loadPublicSite();msg('dashboardStatus','Foto removida da galeria. O arquivo no armazenamento pode permanecer guardado.');
+await loadGallery();
+await loadPublicSite();
+msg('dashboardStatus','Foto removida da galeria. O arquivo no armazenamento pode permanecer guardado.');
 }
 
 async function savePost(){
@@ -486,7 +493,10 @@ let result;
 if(editingPostId)result=await systemDB.from('posts').update(values).eq('id',editingPostId);
 else result=await systemDB.from('posts').insert(values);
 if(result.error){msg('dashboardStatus','Erro: '+result.error.message);return}
-cancelPostEdit();await loadPosts();await loadPublicSite();msg('dashboardStatus','Publicação salva!');
+cancelPostEdit();
+await loadPosts();
+await loadPublicSite();
+msg('dashboardStatus','Publicação salva!');
 }
 function editPost(id){
 const p=postsCache.find(x=>x.id===id);if(!p)return;
@@ -515,7 +525,9 @@ async function deletePost(id){
 if(!confirm('Excluir esta publicação?'))return;
 const {error}=await systemDB.from('posts').delete().eq('id',id);
 if(error){msg('dashboardStatus','Erro: '+error.message);return}
-await loadPosts();await loadPublicSite();msg('dashboardStatus','Publicação excluída.');
+await loadPosts();
+await loadPublicSite();
+msg('dashboardStatus','Publicação excluída.');
 }
 
 async function loadPublicSite(){
@@ -530,6 +542,7 @@ document.getElementById('publicAddress').textContent=shop.address||'Endereço da
 document.getElementById('publicWhatsapp').textContent=shop.whatsapp||'(00) 00000-0000';
 document.getElementById('publicHours').textContent=shop.opening_hours||'Horários serão informados aqui.';
 }
+
 const {data:services}=await systemDB.from('services').select('*').order('created_at');
 if(services&&services.length){
 document.getElementById('publicServices').innerHTML=services.map((s,i)=>
@@ -538,12 +551,22 @@ document.getElementById('publicServices').innerHTML=services.map((s,i)=>
 const select=document.getElementById('servico');
 select.innerHTML='<option value="">Escolha um serviço</option>'+services.map(s=>`<option>${esc(s.name)}</option>`).join('');
 }
+
 const {data:photos}=await systemDB.from('gallery').select('*').order('created_at');
 if(photos&&photos.length){
 document.getElementById('publicGallery').innerHTML=photos.map(g=>
-`<img src="${esc(g.image_url)}" alt="${esc(g.description||'Trabalho da barbearia')}">`
+`
+<div class="gallery-item">
+<img
+src="${esc(g.image_url)}"
+alt="${esc(g.description||'Trabalho da barbearia')}"
+>
+<div class="gallery-caption">${esc(g.description||'Trabalho realizado')}</div>
+</div>
+`
 ).join('');
 }
+
 const {data:posts}=await systemDB.from('posts').select('*').order('created_at');
 document.getElementById('publicPosts').innerHTML=(posts||[]).map(p=>
 `<article class="post-card"><h3>${esc(p.title)}</h3><p>${esc(p.content||'')}</p></article>`
