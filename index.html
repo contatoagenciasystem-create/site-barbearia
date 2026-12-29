@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>System | Barber Studio</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--gold:#c9a45c;--light:#f0d49a;--bg:#090909;--panel:#141311;--muted:#aaa49a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16,7 +18,8 @@ header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:
 nav{display:flex;align-items:center;gap:25px}
 nav a{font-size:12px;color:#c5c0b7;cursor:pointer}
 nav a:hover,nav a.active{color:var(--light)}
-nav .nav-cta{border:1px solid var(--gold);padding:12px 17px;color:var(--light)}
+nav a#adminNav,nav a#adminNav.active{color:#ff3030!important;font-weight:700}
+nav a[hidden]{display:none!important}
 .menu{display:none;background:none;border:1px solid #c9a45c66;color:var(--light);padding:9px 12px;font-size:20px}
 .page{display:none;min-height:75vh;animation:appear .35s ease}
 .page.active{display:block}
@@ -53,6 +56,7 @@ nav .nav-cta{border:1px solid var(--gold);padding:12px 17px;color:var(--light)}
 .contact .card{min-height:160px}
 footer{padding:30px 8%;border-top:1px solid #ffffff1b;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#858078;font-size:12px}
 footer strong{color:var(--light)}
+
 @media(max-width:750px){
  header{padding:0 5%}
  .menu{display:block}
@@ -75,12 +79,15 @@ footer strong{color:var(--light)}
 }
 </style>
 </head>
+
 <body>
 
 <header>
 <a href="#inicio" class="logo" onclick="showPage('inicio')">System<span>.</span></a>
 <button class="menu" onclick="toggleMenu()">☰</button>
+
 <nav id="nav">
+<a id="adminNav" data-page="admin" hidden onclick="showPage('admin')">Admin</a>
 <a data-page="inicio" onclick="showPage('inicio')">Início</a>
 <a data-page="servicos" onclick="showPage('servicos')">Serviços</a>
 <a data-page="trabalhos" onclick="showPage('trabalhos')">Trabalhos</a>
@@ -90,6 +97,7 @@ footer strong{color:var(--light)}
 </header>
 
 <main>
+
 <div class="page active" id="inicio">
 <section class="hero">
 <div class="hero-content">
@@ -100,6 +108,7 @@ footer strong{color:var(--light)}
 <button class="btn-outline" onclick="showPage('agendar')">Agendar horário</button>
 </div>
 </section>
+
 <div class="tools">
 <div class="tool"><img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=600&q=85" alt="Ferramentas"><span>Tesouras</span></div>
 <div class="tool"><img src="https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?auto=format&fit=crop&w=600&q=85" alt="Máquina"><span>Máquinas</span></div>
@@ -143,7 +152,11 @@ footer strong{color:var(--light)}
 <input id="nome" placeholder="Seu nome completo" required>
 <select id="servico" required>
 <option value="">Escolha um serviço</option>
-<option>Corte masculino</option><option>Barba</option><option>Cabelo + Barba</option><option>Sobrancelha</option><option>Pezinho</option>
+<option>Corte masculino</option>
+<option>Barba</option>
+<option>Cabelo + Barba</option>
+<option>Sobrancelha</option>
+<option>Pezinho</option>
 </select>
 <input id="data" type="date" required>
 <input id="hora" type="time" required>
@@ -162,6 +175,7 @@ footer strong{color:var(--light)}
 </div>
 </section>
 </div>
+
 </main>
 
 <footer>
@@ -171,49 +185,75 @@ footer strong{color:var(--light)}
 
 <script>
 function showPage(id){
+const page=document.getElementById(id);
+if(!page)return;
+
+if(id==='admin' && !systemUser){
+document.getElementById('adminLogin').hidden=false;
+document.getElementById('adminDashboard').hidden=true;
+}
+
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+page.classList.add('active');
+
+document.querySelectorAll('nav a').forEach(a=>{
+a.classList.toggle('active',a.dataset.page===id);
+});
+
 document.getElementById('nav').classList.remove('open');
 window.scrollTo({top:0,behavior:'smooth'});
 history.replaceState(null,'','#'+id);
 }
-function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
+
+function toggleMenu(){
+document.getElementById('nav').classList.toggle('open');
+}
+
 window.addEventListener('load',()=>{
 const id=location.hash.slice(1);
 if(document.getElementById(id))showPage(id);
 });
+
 const WHATSAPP="5500000000000";
+
 document.getElementById('bookingForm').addEventListener('submit',e=>{
 e.preventDefault();
+
 const nome=document.getElementById('nome').value;
 const servico=document.getElementById('servico').value;
 const data=document.getElementById('data').value;
 const hora=document.getElementById('hora').value;
+
 const msg=`Olá! Meu nome é ${nome}. Gostaria de solicitar um agendamento.\nServiço: ${servico}\nData: ${data}\nHorário: ${hora}`;
-if(WHATSAPP==="5500000000000"){alert("O WhatsApp da barbearia ainda precisa ser configurado.");return}
+
+if(WHATSAPP==="5500000000000"){
+alert("O WhatsApp da barbearia ainda precisa ser configurado.");
+return;
+}
+
 window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
 });
+
 document.getElementById('data').min=new Date().toISOString().split('T')[0];
 </script>
 
-<!-- Conexão da System com Supabase -->
+<!-- CONEXÃO COM SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  const SUPABASE_URL = 'https://mnladzphxkkzvtozmcok.supabase.co';
+const SUPABASE_URL='https://mnladzphxkkzvtozmcok.supabase.co';
+const SUPABASE_KEY='sb_publishable_xG1XjJP8lQaQR6E8pSTrfA_fIA3ES9Z';
 
-  const SUPABASE_KEY = 'sb_publishable_xG1XjJP8lQaQR6E8pSTrfA_fIA3ES9Z';
+window.supabaseClient=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-  window.supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  console.log('System conectada ao Supabase!');
+console.log('System conectada ao Supabase!');
 </script>
 
-<!-- SYSTEM: PAINEL ADMINISTRATIVO -->
+<!-- PAINEL ADMINISTRATIVO SYSTEM -->
+
 <style>
 #admin.page{padding:45px 6%;min-height:75vh;background:#090909}
 .admin-box{max-width:900px;margin:25px auto;background:#141311;border:1px solid #c9a45c66;padding:25px}
@@ -234,6 +274,7 @@ font:14px 'DM Sans',sans-serif
 
 <section class="page" id="admin">
 <div class="admin-box">
+
 <div class="heading">
 <small>ÁREA RESTRITA</small>
 <h2>System Admin</h2>
@@ -285,226 +326,349 @@ font:14px 'DM Sans',sans-serif
 <button class="btn" onclick="addPost()">Publicar</button>
 <div id="postList"></div>
 </div>
+
 <p class="admin-status" id="dashboardStatus"></p>
 </div>
 </div>
 </section>
 
 <script>
-const systemDB = window.supabaseClient;
-let systemUser = null;
-let systemShop = null;
+const systemDB=window.supabaseClient;
+let systemUser=null;
+let systemShop=null;
+
+function setAdminMenu(visible){
+const adminLink=document.getElementById('adminNav');
+if(adminLink)adminLink.hidden=!visible;
+}
+
+setAdminMenu(false);
 
 function systemMessage(id,msg){
- document.getElementById(id).textContent=msg;
+document.getElementById(id).textContent=msg;
 }
 
 async function systemLogin(){
- const email=document.getElementById('adminEmail').value.trim();
- const password=document.getElementById('adminPassword').value;
- if(!email||!password){
-  systemMessage('loginStatus','Preencha e-mail e senha.');
-  return;
- }
- systemMessage('loginStatus','Entrando...');
- const {data,error}=await systemDB.auth.signInWithPassword({email,password});
- if(error){
-  systemMessage('loginStatus','Não foi possível entrar: '+error.message);
-  return;
- }
- systemUser=data.user;
- await systemStart();
+const email=document.getElementById('adminEmail').value.trim();
+const password=document.getElementById('adminPassword').value;
+
+if(!email||!password){
+systemMessage('loginStatus','Preencha e-mail e senha.');
+return;
+}
+
+systemMessage('loginStatus','Entrando...');
+
+const {data,error}=await systemDB.auth.signInWithPassword({email,password});
+
+if(error){
+systemMessage('loginStatus','Não foi possível entrar: '+error.message);
+return;
+}
+
+systemUser=data.user;
+await systemStart();
 }
 
 async function systemLogout(){
- await systemDB.auth.signOut();
- systemUser=null;
- systemShop=null;
- document.getElementById('adminDashboard').hidden=true;
- document.getElementById('adminLogin').hidden=false;
- systemMessage('loginStatus','Você saiu do painel.');
+await systemDB.auth.signOut();
+
+systemUser=null;
+systemShop=null;
+setAdminMenu(false);
+
+document.getElementById('adminDashboard').hidden=true;
+document.getElementById('adminLogin').hidden=false;
+
+systemMessage('loginStatus','Você saiu do painel.');
+showPage('inicio');
 }
 
 async function systemStart(){
- if(!systemUser)return;
- document.getElementById('adminLogin').hidden=true;
- document.getElementById('adminDashboard').hidden=false;
- systemMessage('adminWelcome','Acesso autorizado: '+systemUser.email);
+if(!systemUser)return;
 
- let result=await systemDB.from('barbershops')
-  .select('*').eq('owner_id',systemUser.id).maybeSingle();
+document.getElementById('adminLogin').hidden=true;
+document.getElementById('adminDashboard').hidden=false;
+systemMessage('adminWelcome','Acesso autorizado: '+systemUser.email);
 
- if(result.error){
-  systemMessage('dashboardStatus','Erro ao carregar barbearia: '+result.error.message);
-  return;
- }
- systemShop=result.data;
+let result=await systemDB.from('barbershops')
+.select('*').eq('owner_id',systemUser.id).maybeSingle();
 
- if(!systemShop){
-  const created=await systemDB.from('barbershops').insert({
-   owner_id:systemUser.id,
-   name:'Minha Barbearia'
-  }).select().single();
-  if(created.error){
-   systemMessage('dashboardStatus','Erro ao criar cadastro: '+created.error.message);
-   return;
-  }
-  systemShop=created.data;
- }
+if(result.error){
+systemMessage('dashboardStatus','Erro ao carregar barbearia: '+result.error.message);
+return;
+}
 
- document.getElementById('shopName').value=systemShop.name||'';
- document.getElementById('shopAddress').value=systemShop.address||'';
- document.getElementById('shopWhatsapp').value=systemShop.whatsapp||'';
- document.getElementById('shopHours').value=systemShop.opening_hours||'';
+systemShop=result.data;
 
- await loadServices();
- await loadGallery();
- await loadPosts();
+if(!systemShop){
+const created=await systemDB.from('barbershops').insert({
+owner_id:systemUser.id,
+name:'Minha Barbearia'
+}).select().single();
+
+if(created.error){
+systemMessage('dashboardStatus','Erro ao criar cadastro: '+created.error.message);
+return;
+}
+
+systemShop=created.data;
+}
+
+setAdminMenu(true);
+
+document.getElementById('shopName').value=systemShop.name||'';
+document.getElementById('shopAddress').value=systemShop.address||'';
+document.getElementById('shopWhatsapp').value=systemShop.whatsapp||'';
+document.getElementById('shopHours').value=systemShop.opening_hours||'';
+
+await loadServices();
+await loadGallery();
+await loadPosts();
 }
 
 async function saveShop(){
- if(!systemShop)return;
- const {error}=await systemDB.from('barbershops')
-  .update({
-   name:document.getElementById('shopName').value.trim(),
-   address:document.getElementById('shopAddress').value.trim(),
-   whatsapp:document.getElementById('shopWhatsapp').value.trim(),
-   opening_hours:document.getElementById('shopHours').value.trim()
-  }).eq('id',systemShop.id);
- systemMessage('dashboardStatus',error?'Erro: '+error.message:'Informações salvas!');
+if(!systemShop)return;
+
+const {error}=await systemDB.from('barbershops')
+.update({
+name:document.getElementById('shopName').value.trim(),
+address:document.getElementById('shopAddress').value.trim(),
+whatsapp:document.getElementById('shopWhatsapp').value.trim(),
+opening_hours:document.getElementById('shopHours').value.trim()
+}).eq('id',systemShop.id);
+
+systemMessage('dashboardStatus',error?'Erro: '+error.message:'Informações salvas!');
 }
 
 async function addService(){
- const name=document.getElementById('serviceName').value.trim();
- const description=document.getElementById('serviceDescription').value.trim();
- const price=document.getElementById('servicePrice').value;
- if(!name){systemMessage('dashboardStatus','Informe o nome do serviço.');return}
- const {error}=await systemDB.from('services').insert({
-  barbershop_id:systemShop.id,name,description,
-  price:price===''?null:Number(price)
- });
- if(error){systemMessage('dashboardStatus','Erro: '+error.message);return}
- document.getElementById('serviceName').value='';
- document.getElementById('serviceDescription').value='';
- document.getElementById('servicePrice').value='';
- await loadServices();
- systemMessage('dashboardStatus','Serviço adicionado!');
+if(!systemShop)return;
+
+const name=document.getElementById('serviceName').value.trim();
+const description=document.getElementById('serviceDescription').value.trim();
+const price=document.getElementById('servicePrice').value;
+
+if(!name){
+systemMessage('dashboardStatus','Informe o nome do serviço.');
+return;
+}
+
+const {error}=await systemDB.from('services').insert({
+barbershop_id:systemShop.id,
+name,
+description,
+price:price===''?null:Number(price)
+});
+
+if(error){
+systemMessage('dashboardStatus','Erro: '+error.message);
+return;
+}
+
+document.getElementById('serviceName').value='';
+document.getElementById('serviceDescription').value='';
+document.getElementById('servicePrice').value='';
+
+await loadServices();
+systemMessage('dashboardStatus','Serviço adicionado!');
 }
 
 async function loadServices(){
- const {data,error}=await systemDB.from('services')
-  .select('*').eq('barbershop_id',systemShop.id).order('created_at');
- if(error){systemMessage('dashboardStatus',error.message);return}
- document.getElementById('serviceList').innerHTML=(data||[]).map(s=>
-  `<div class="admin-item"><span>${systemEscape(s.name)} — ${s.price==null?'Sem preço':'R$ '+Number(s.price).toFixed(2)}</span><button class="btn" onclick="deleteService('${s.id}')">Excluir</button></div>`
- ).join('')||'<p>Nenhum serviço cadastrado.</p>';
+if(!systemShop)return;
+
+const {data,error}=await systemDB.from('services')
+.select('*').eq('barbershop_id',systemShop.id).order('created_at');
+
+if(error){
+systemMessage('dashboardStatus',error.message);
+return;
+}
+
+document.getElementById('serviceList').innerHTML=(data||[]).map(s=>
+`<div class="admin-item"><span>${systemEscape(s.name)} — ${s.price==null?'Sem preço':'R$ '+Number(s.price).toFixed(2)}</span><button class="btn" onclick="deleteService('${s.id}')">Excluir</button></div>`
+).join('')||'<p>Nenhum serviço cadastrado.</p>';
 }
 
 async function deleteService(id){
- if(!confirm('Excluir este serviço?'))return;
- const {error}=await systemDB.from('services').delete().eq('id',id);
- systemMessage('dashboardStatus',error?error.message:'Serviço excluído.');
- await loadServices();
+if(!confirm('Excluir este serviço?'))return;
+
+const {error}=await systemDB.from('services').delete().eq('id',id);
+
+systemMessage('dashboardStatus',error?error.message:'Serviço excluído.');
+await loadServices();
 }
 
 async function uploadPhoto(){
- const file=document.getElementById('galleryFile').files[0];
- if(!file){systemMessage('dashboardStatus','Escolha uma foto.');return}
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
-  systemMessage('dashboardStatus','Use JPG, PNG ou WEBP.');return;
- }
- if(file.size>5*1024*1024){
-  systemMessage('dashboardStatus','A foto deve ter no máximo 5 MB.');return;
- }
- const path=systemUser.id+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
- const uploaded=await systemDB.storage.from('fotos-barbearia').upload(path,file);
- if(uploaded.error){systemMessage('dashboardStatus','Erro no envio: '+uploaded.error.message);return}
- const publicUrl=systemDB.storage.from('fotos-barbearia').getPublicUrl(path).data.publicUrl;
- const {error}=await systemDB.from('gallery').insert({
-  barbershop_id:systemShop.id,
-  image_url:publicUrl,
-  description:document.getElementById('galleryDescription').value.trim()
- });
- if(error){systemMessage('dashboardStatus','Foto enviada, mas não foi cadastrada na galeria: '+error.message);return}
- document.getElementById('galleryFile').value='';
- document.getElementById('galleryDescription').value='';
- await loadGallery();
- systemMessage('dashboardStatus','Foto adicionada à galeria!');
+if(!systemShop||!systemUser)return;
+
+const file=document.getElementById('galleryFile').files[0];
+
+if(!file){
+systemMessage('dashboardStatus','Escolha uma foto.');
+return;
+}
+
+if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+systemMessage('dashboardStatus','Use JPG, PNG ou WEBP.');
+return;
+}
+
+if(file.size>5*1024*1024){
+systemMessage('dashboardStatus','A foto deve ter no máximo 5 MB.');
+return;
+}
+
+const path=systemUser.id+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+
+const uploaded=await systemDB.storage.from('fotos-barbearia').upload(path,file);
+
+if(uploaded.error){
+systemMessage('dashboardStatus','Erro no envio: '+uploaded.error.message);
+return;
+}
+
+const publicUrl=systemDB.storage.from('fotos-barbearia').getPublicUrl(path).data.publicUrl;
+
+const {error}=await systemDB.from('gallery').insert({
+barbershop_id:systemShop.id,
+image_url:publicUrl,
+description:document.getElementById('galleryDescription').value.trim()
+});
+
+if(error){
+systemMessage('dashboardStatus','Foto enviada, mas não foi cadastrada na galeria: '+error.message);
+return;
+}
+
+document.getElementById('galleryFile').value='';
+document.getElementById('galleryDescription').value='';
+
+await loadGallery();
+systemMessage('dashboardStatus','Foto adicionada à galeria!');
 }
 
 async function loadGallery(){
- const {data,error}=await systemDB.from('gallery')
-  .select('*').eq('barbershop_id',systemShop.id).order('created_at');
- if(error){systemMessage('dashboardStatus',error.message);return}
- document.getElementById('galleryList').innerHTML=(data||[]).map(g=>
-  `<div class="admin-item"><span>${systemEscape(g.description||'Foto')}</span><button class="btn" onclick="deletePhoto('${g.id}')">Excluir</button></div>`
- ).join('')||'<p>Nenhuma foto cadastrada.</p>';
+if(!systemShop)return;
+
+const {data,error}=await systemDB.from('gallery')
+.select('*').eq('barbershop_id',systemShop.id).order('created_at');
+
+if(error){
+systemMessage('dashboardStatus',error.message);
+return;
+}
+
+document.getElementById('galleryList').innerHTML=(data||[]).map(g=>
+`<div class="admin-item"><span>${systemEscape(g.description||'Foto')}</span><button class="btn" onclick="deletePhoto('${g.id}')">Excluir</button></div>`
+).join('')||'<p>Nenhuma foto cadastrada.</p>';
 }
 
 async function deletePhoto(id){
- if(!confirm('Excluir esta foto da galeria?'))return;
- const {error}=await systemDB.from('gallery').delete().eq('id',id);
- if(error){systemMessage('dashboardStatus',error.message);return}
- await loadGallery();
- systemMessage('dashboardStatus','Registro da foto excluído. O arquivo armazenado ainda precisa ser removido do armazenamento.');
+if(!confirm('Excluir esta foto da galeria?'))return;
+
+const {error}=await systemDB.from('gallery').delete().eq('id',id);
+
+if(error){
+systemMessage('dashboardStatus',error.message);
+return;
+}
+
+await loadGallery();
+systemMessage('dashboardStatus','Registro da foto excluído. O arquivo armazenado ainda precisa ser removido do armazenamento.');
 }
 
 async function addPost(){
- const title=document.getElementById('postTitle').value.trim();
- const content=document.getElementById('postContent').value.trim();
- if(!title){systemMessage('dashboardStatus','Informe o título.');return}
- const {error}=await systemDB.from('posts').insert({
-  barbershop_id:systemShop.id,title,content
- });
- if(error){systemMessage('dashboardStatus',error.message);return}
- document.getElementById('postTitle').value='';
- document.getElementById('postContent').value='';
- await loadPosts();
- systemMessage('dashboardStatus','Publicação criada!');
+if(!systemShop)return;
+
+const title=document.getElementById('postTitle').value.trim();
+const content=document.getElementById('postContent').value.trim();
+
+if(!title){
+systemMessage('dashboardStatus','Informe o título.');
+return;
+}
+
+const {error}=await systemDB.from('posts').insert({
+barbershop_id:systemShop.id,
+title,
+content
+});
+
+if(error){
+systemMessage('dashboardStatus',error.message);
+return;
+}
+
+document.getElementById('postTitle').value='';
+document.getElementById('postContent').value='';
+
+await loadPosts();
+systemMessage('dashboardStatus','Publicação criada!');
 }
 
 async function loadPosts(){
- const {data,error}=await systemDB.from('posts')
-  .select('*').eq('barbershop_id',systemShop.id).order('created_at');
- if(error){systemMessage('dashboardStatus',error.message);return}
- document.getElementById('postList').innerHTML=(data||[]).map(p=>
-  `<div class="admin-item"><span>${systemEscape(p.title)}</span><button class="btn" onclick="deletePost('${p.id}')">Excluir</button></div>`
- ).join('')||'<p>Nenhuma publicação cadastrada.</p>';
+if(!systemShop)return;
+
+const {data,error}=await systemDB.from('posts')
+.select('*').eq('barbershop_id',systemShop.id).order('created_at');
+
+if(error){
+systemMessage('dashboardStatus',error.message);
+return;
+}
+
+document.getElementById('postList').innerHTML=(data||[]).map(p=>
+`<div class="admin-item"><span>${systemEscape(p.title)}</span><button class="btn" onclick="deletePost('${p.id}')">Excluir</button></div>`
+).join('')||'<p>Nenhuma publicação cadastrada.</p>';
 }
 
 async function deletePost(id){
- if(!confirm('Excluir esta publicação?'))return;
- const {error}=await systemDB.from('posts').delete().eq('id',id);
- systemMessage('dashboardStatus',error?error.message:'Publicação excluída.');
- await loadPosts();
+if(!confirm('Excluir esta publicação?'))return;
+
+const {error}=await systemDB.from('posts').delete().eq('id',id);
+
+systemMessage('dashboardStatus',error?error.message:'Publicação excluída.');
+await loadPosts();
 }
 
 function systemEscape(value){
- return String(value??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+return String(value??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
 }
 
 async function systemCheckSession(){
- const {data}=await systemDB.auth.getSession();
- if(data.session){
-  systemUser=data.session.user;
-  await systemStart();
- }
- if(location.hash==='#admin')showPage('admin');
+setAdminMenu(false);
+
+const {data}=await systemDB.auth.getSession();
+
+if(data.session){
+systemUser=data.session.user;
+await systemStart();
+}
 }
 
 systemDB.auth.onAuthStateChange((event,session)=>{
- if(event==='SIGNED_OUT'){
-  systemUser=null;
-  systemShop=null;
-  document.getElementById('adminDashboard').hidden=true;
-  document.getElementById('adminLogin').hidden=false;
- }
+if(event==='SIGNED_OUT'){
+systemUser=null;
+systemShop=null;
+setAdminMenu(false);
+document.getElementById('adminDashboard').hidden=true;
+document.getElementById('adminLogin').hidden=false;
+}
+
+if(event==='SIGNED_IN' && session){
+systemUser=session.user;
+}
 });
 
 systemCheckSession();
 </script>
+
 <!-- FIM DO PAINEL SYSTEM -->
 
 </body>
