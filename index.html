@@ -196,5 +196,22 @@ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank")
 });
 document.getElementById('data').min=new Date().toISOString().split('T')[0];
 </script>
+
+<!-- Conexão da System com Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = 'https://mnladzphxkkzvtozmcok.supabase.co';
+
+  const SUPABASE_KEY = 'sb_publishable_xG1XjJP8lQaQR6E8pSTrfA_fIA3ES9Z';
+
+  window.supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  console.log('System conectada ao Supabase!');
+</script>
+
 </body>
 </html>
